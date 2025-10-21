@@ -8,6 +8,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Plus, Search, Wrench, AlertTriangle, CheckCircle, Clock, User, MapPin, Calendar } from "lucide-react"
 import Link from "next/link"
+import { AdminLayout } from "@/components/admin-layout"
+import { useUser } from "@/contexts/user-context"
 
 interface MaintenanceRequest {
   id: string
@@ -24,6 +26,7 @@ interface MaintenanceRequest {
 }
 
 export default function MaintenancePage() {
+  const { logout } = useUser()
   const [searchTerm, setSearchTerm] = useState("")
   const [filterStatus, setFilterStatus] = useState<string>("all")
   const [filterPriority, setFilterPriority] = useState<string>("all")
@@ -153,22 +156,21 @@ export default function MaintenancePage() {
   }
 
   return (
-    <div className="min-h-screen bg-background p-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-4xl font-bold text-foreground">Maintenance Tracking</h1>
-            <p className="text-muted-foreground mt-2">Manage maintenance requests and work orders</p>
-          </div>
-          <Button
-            onClick={() => setShowAddForm(!showAddForm)}
-            className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2"
-          >
-            <Plus className="w-4 h-4" />
-            New Request
-          </Button>
+    <AdminLayout onLogout={logout}>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-4xl font-bold text-foreground">Maintenance Tracking</h1>
+          <p className="text-muted-foreground mt-2">Manage maintenance requests and work orders</p>
         </div>
+        <Button
+          onClick={() => setShowAddForm(!showAddForm)}
+          className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2"
+        >
+          <Plus className="w-4 h-4" />
+          New Request
+        </Button>
+      </div>
 
         {/* Stats Overview */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
@@ -330,8 +332,7 @@ export default function MaintenancePage() {
             </CardContent>
           </Card>
         )}
-      </div>
-    </div>
+    </AdminLayout>
   )
 }
 

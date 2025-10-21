@@ -8,6 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Plus, Search, Send, Users, Calendar, Eye } from "lucide-react"
 import Link from "next/link"
+import { AdminLayout } from "@/components/admin-layout"
+import { useUser } from "@/contexts/user-context"
 
 interface Message {
   id: string
@@ -22,6 +24,7 @@ interface Message {
 }
 
 export default function CommunicationPage() {
+  const { logout } = useUser()
   const [searchTerm, setSearchTerm] = useState("")
   const [filterType, setFilterType] = useState<string>("all")
   const [showComposeForm, setShowComposeForm] = useState(false)
@@ -121,22 +124,21 @@ export default function CommunicationPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background p-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-4xl font-bold text-foreground">Communication</h1>
-            <p className="text-muted-foreground mt-2">Send announcements and messages to residents</p>
-          </div>
-          <Button
-            onClick={() => setShowComposeForm(!showComposeForm)}
-            className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2"
-          >
-            <Plus className="w-4 h-4" />
-            New Message
-          </Button>
+    <AdminLayout onLogout={logout}>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-4xl font-bold text-foreground">Communication</h1>
+          <p className="text-muted-foreground mt-2">Send announcements and messages to residents</p>
         </div>
+        <Button
+          onClick={() => setShowComposeForm(!showComposeForm)}
+          className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2"
+        >
+          <Plus className="w-4 h-4" />
+          New Message
+        </Button>
+      </div>
 
         {/* Stats Overview */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
@@ -262,8 +264,7 @@ export default function CommunicationPage() {
             </CardContent>
           </Card>
         )}
-      </div>
-    </div>
+    </AdminLayout>
   )
 }
 

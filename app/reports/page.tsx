@@ -4,8 +4,11 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Download, TrendingUp, DollarSign, Users, Home, AlertCircle } from "lucide-react"
+import { AdminLayout } from "@/components/admin-layout"
+import { useUser } from "@/contexts/user-context"
 
 export default function ReportsPage() {
+  const { logout } = useUser()
   const [dateRange, setDateRange] = useState("month")
 
   const reportData = {
@@ -52,31 +55,30 @@ export default function ReportsPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-background p-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-4xl font-bold text-foreground">Reports & Analytics</h1>
-            <p className="text-muted-foreground mt-2">View comprehensive HOA performance metrics</p>
-          </div>
-          <div className="flex gap-2">
-            <select
-              value={dateRange}
-              onChange={(e) => setDateRange(e.target.value)}
-              className="px-4 py-2 border border-border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-            >
-              <option value="week">This Week</option>
-              <option value="month">This Month</option>
-              <option value="quarter">This Quarter</option>
-              <option value="year">This Year</option>
-            </select>
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2">
-              <Download className="w-4 h-4" />
-              Export Report
-            </Button>
-          </div>
+    <AdminLayout onLogout={logout}>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-4xl font-bold text-foreground">Reports & Analytics</h1>
+          <p className="text-muted-foreground mt-2">View comprehensive HOA performance metrics</p>
         </div>
+        <div className="flex gap-2">
+          <select
+            value={dateRange}
+            onChange={(e) => setDateRange(e.target.value)}
+            className="px-4 py-2 border border-border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+          >
+            <option value="week">This Week</option>
+            <option value="month">This Month</option>
+            <option value="quarter">This Quarter</option>
+            <option value="year">This Year</option>
+          </select>
+          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2">
+            <Download className="w-4 h-4" />
+            Export Report
+          </Button>
+        </div>
+      </div>
 
         {/* Financial Summary */}
         <div className="mb-8">
@@ -332,7 +334,6 @@ export default function ReportsPage() {
             </div>
           </CardContent>
         </Card>
-      </div>
-    </div>
+    </AdminLayout>
   )
 }

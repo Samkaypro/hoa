@@ -5,12 +5,14 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Building2, Users, CreditCard, Wrench, MessageSquare, BarChart3, Menu } from "lucide-react"
 import Link from "next/link"
-import { AdminSidebar } from "@/components/admin-sidebar"
-import { ResidentSidebar } from "@/components/resident-sidebar"
+import { AdminLayout } from "@/components/admin-layout"
+import { ResidentLayout } from "@/components/resident-layout"
+import { useUser } from "@/contexts/user-context"
 
 export default function Dashboard() {
-  const [userType, setUserType] = useState<"none" | "admin" | "resident">("none")
-  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const { userType, setUserType, logout, switchToAdmin, switchToResident } = useUser()
+  
+  console.log("Current userType:", userType)
 
   if (userType === "none") {
     return <LoginPage onAdminLogin={() => setUserType("admin")} onResidentLogin={() => setUserType("resident")} />
@@ -18,7 +20,7 @@ export default function Dashboard() {
 
   if (userType === "resident") {
     return (
-      <ResidentPortal onLogout={() => setUserType("none")} sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
+      <ResidentPortal onLogout={logout} onSwitchToAdmin={switchToAdmin} />
     )
   }
 
@@ -69,22 +71,14 @@ export default function Dashboard() {
   ]
 
   return (
-    <div className="flex h-screen bg-background">
-      <AdminSidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} onLogout={() => setUserType("none")} />
-
-      {/* Main Content */}
-      <main className="flex-1 overflow-auto">
-        <div className="p-8">
-          {/* Header */}
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h1 className="text-4xl font-bold text-foreground">Dashboard</h1>
-              <p className="text-muted-foreground mt-2">Welcome back to your HOA management platform</p>
-            </div>
-            <Button variant="ghost" size="icon" onClick={() => setSidebarOpen(!sidebarOpen)} className="lg:hidden">
-              <Menu className="w-6 h-6" />
-            </Button>
-          </div>
+    <AdminLayout onLogout={logout} onSwitchToResident={switchToResident}>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-4xl font-bold text-foreground">Dashboard</h1>
+          <p className="text-muted-foreground mt-2">Welcome back to your HOA management platform</p>
+        </div>
+      </div>
 
           {/* Stats Overview */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
@@ -160,9 +154,7 @@ export default function Dashboard() {
               })}
             </div>
           </div>
-        </div>
-      </main>
-    </div>
+    </AdminLayout>
   )
 }
 
@@ -281,26 +273,17 @@ function LoginPage({ onAdminLogin, onResidentLogin }: { onAdminLogin: () => void
 
 function ResidentPortal({
   onLogout,
-  sidebarOpen,
-  setSidebarOpen,
-}: { onLogout: () => void; sidebarOpen: boolean; setSidebarOpen: (open: boolean) => void }) {
+  onSwitchToAdmin,
+}: { onLogout: () => void; onSwitchToAdmin: () => void }) {
   return (
-    <div className="flex h-screen bg-background">
-      <ResidentSidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} onLogout={onLogout} />
-
-      {/* Main Content */}
-      <main className="flex-1 overflow-auto">
-        <div className="p-8">
-          {/* Header */}
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h1 className="text-4xl font-bold text-foreground">My Dashboard</h1>
-              <p className="text-muted-foreground mt-2">Welcome to your resident portal</p>
-            </div>
-            <Button variant="ghost" size="icon" onClick={() => setSidebarOpen(!sidebarOpen)} className="lg:hidden">
-              <Menu className="w-6 h-6" />
-            </Button>
-          </div>
+    <ResidentLayout onLogout={onLogout} onSwitchToAdmin={onSwitchToAdmin}>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-4xl font-bold text-foreground">My Dashboard</h1>
+          <p className="text-muted-foreground mt-2">Welcome to your resident portal</p>
+        </div>
+      </div>
 
           {/* Resident Stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
@@ -420,8 +403,6 @@ function ResidentPortal({
               </CardContent>
             </Card>
           </div>
-        </div>
-      </main>
-    </div>
+    </ResidentLayout>
   )
 }

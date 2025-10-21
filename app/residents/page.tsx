@@ -8,6 +8,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Plus, Search, Mail, Phone, MapPin, Calendar } from "lucide-react"
 import Link from "next/link"
+import { AdminLayout } from "@/components/admin-layout"
+import { useUser } from "@/contexts/user-context"
 
 interface Resident {
   id: string
@@ -22,6 +24,7 @@ interface Resident {
 }
 
 export default function ResidentsPage() {
+  const { logout } = useUser()
   const [searchTerm, setSearchTerm] = useState("")
   const [filterStatus, setFilterStatus] = useState<string>("all")
   const [showAddForm, setShowAddForm] = useState(false)
@@ -96,22 +99,21 @@ export default function ResidentsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background p-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-4xl font-bold text-foreground">Residents</h1>
-            <p className="text-muted-foreground mt-2">Manage resident information and profiles</p>
-          </div>
-          <Button
-            onClick={() => setShowAddForm(!showAddForm)}
-            className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2"
-          >
-            <Plus className="w-4 h-4" />
-            Add Resident
-          </Button>
+    <AdminLayout onLogout={logout}>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-4xl font-bold text-foreground">Residents</h1>
+          <p className="text-muted-foreground mt-2">Manage resident information and profiles</p>
         </div>
+        <Button
+          onClick={() => setShowAddForm(!showAddForm)}
+          className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2"
+        >
+          <Plus className="w-4 h-4" />
+          Add Resident
+        </Button>
+      </div>
 
         {/* Add Resident Form */}
         {showAddForm && (
@@ -222,8 +224,7 @@ export default function ResidentsPage() {
             )}
           </CardContent>
         </Card>
-      </div>
-    </div>
+    </AdminLayout>
   )
 }
 
